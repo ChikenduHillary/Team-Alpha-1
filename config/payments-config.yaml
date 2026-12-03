@@ -2,5 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: payments-config
+  This names the ConfigMap payments-config, so the app and kubectl get configmap payments-config can find these settings.
 data:
   REGION: "af-south-1"
+  Adds REGION: "af-south-1" 
