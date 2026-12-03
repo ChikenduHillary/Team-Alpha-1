@@ -1,5 +1,9 @@
-1. ANYAORAH FAVOUR KOSISOCHUKWU
-2. EZEASOR ONYINYE UZOAMAKA
-3. ORUCHE IZUCHUKWU JOSEPH
-4. CHIKENEDU HILLARY CHIAGOZIEME
-5. NWUZOR CHIKELUBA STEPHEN
+# KoboPay cloud operations
+
+## Environment
+- Environment: staging
+- Platform: Kubernetes
+- Configuration: see the ConfigMap files under config/
+
+## Incident response
+Escalation contact: team lead
