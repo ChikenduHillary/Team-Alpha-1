@@ -24,6 +24,8 @@ mkdir -p "$WORK/approved"
 echo "Reading gs://$BUCKET (read-only) for $REPORT_DATE ..."
 # Every version of every uploaded report
 "$GCLOUD" storage ls -a "gs://$BUCKET/reports/**" > "$WORK/versions.txt" 2>/dev/null || true
+# Reports that exist right now (a deleted report leaves only hidden old versions)
+"$GCLOUD" storage ls "gs://$BUCKET/reports/**" > "$WORK/live.txt" 2>/dev/null || true
 # The approved copies
 "$GCLOUD" storage cp -r "gs://$BUCKET/approved" "$WORK/" >/dev/null 2>&1 || true
 
@@ -33,7 +35,11 @@ cards=""; n_ok=0; n_wait=0; n_missing=0; n_sites=0
 for site in $SITES; do
   n_sites=$((n_sites + 1))
   key="reports/$site/$REPORT_DATE/production.csv"
-  versions="$(grep -c "/$key#" "$WORK/versions.txt" || true)"
+  if grep -q "/$key\$" "$WORK/live.txt"; then
+    versions="$(grep -c "/$key#" "$WORK/versions.txt" || true)"
+  else
+    versions=0
+  fi
   approved_file="$WORK/approved/$site/$REPORT_DATE/production.csv"
   site_h="$(printf '%s' "$site" | esc)"
   letter="$(printf '%s' "${site: -1}" | tr '[:lower:]' '[:upper:]' | esc)"
